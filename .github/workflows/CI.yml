@@ -43,7 +43,8 @@ jobs:
           target: ${{ matrix.platform.target }}
           args: --release --out dist --interpreter python3.12
           sccache: 'true'
-          manylinux: auto
+          # Avoid the EOL CentOS 7 vault used by the x86 manylinux2014 image.
+          manylinux: ${{ matrix.platform.target == 'x86' && '2_28' || 'auto' }}
       - name: Upload wheels
         uses: actions/upload-artifact@v7
         with:
