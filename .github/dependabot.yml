@@ -1,14 +1,20 @@
 version: 2
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: cron
+      cronjob: "0 0 1 */2 *"
+
 updates:
   - package-ecosystem: pip
     directory: "/"
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: dependencies
     open-pull-requests-limit: 10
   - package-ecosystem: cargo
     directory: "/"
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: dependencies
     allow:
       - dependency-type: "direct"
     open-pull-requests-limit: 10
@@ -16,5 +22,5 @@ updates:
       - dependency-name: "zip"
   - package-ecosystem: "github-actions"
     directory: "/"
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: dependencies
